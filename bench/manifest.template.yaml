@@ -1,0 +1,29 @@
+# Copy per benchmark run into bench/results/<run-id>/manifest.yaml
+run_id: ""
+date: ""
+git_commit: ""
+hardware:
+  cluster: scholar-spark
+  partition: spark-batch
+  nodes: []          # hostnames
+  gpu: GB10
+driver_version: ""
+cuda_version: ""
+vllm:
+  image: ""
+  image_sha256: ""
+  version: ""
+  flags: ""
+model:
+  id: ""
+  revision: ""
+workload:
+  name: ""
+  seed: 0
+  arrival_schedule: ""
+  max_output_tokens: 0
+policy: ""
+cache_state: cold | steady
+repetitions: 0
+commands: []
+notes: ""

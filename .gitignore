@@ -1,0 +1,9 @@
+bin/
+*.test
+*.out
+coverage.*
+.env
+*.sif
+bench/results/*
+!bench/results/.gitkeep
+.DS_Store
