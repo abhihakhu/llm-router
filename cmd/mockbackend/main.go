@@ -13,10 +13,12 @@ import (
 	"os/signal"
 	"syscall"
 	"time"
+
+	"github.com/abhihakhu/llm-router/internal/mockllm"
 )
 
 func main() {
-	var cfg Config
+	var cfg mockllm.Config
 	addr := flag.String("addr", envOr("MOCK_ADDR", ":9000"), "listen address")
 	flag.StringVar(&cfg.Model, "model", envOr("MOCK_MODEL", "mock-model"), "model id to report")
 	flag.DurationVar(&cfg.FirstTokenDelay, "first-token-delay", 100*time.Millisecond, "delay before first content token")
@@ -33,7 +35,7 @@ func main() {
 	log := slog.New(slog.NewJSONHandler(os.Stdout, nil))
 	srv := &http.Server{
 		Addr:              *addr,
-		Handler:           NewServer(cfg).Handler(),
+		Handler:           mockllm.NewServer(cfg).Handler(),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 

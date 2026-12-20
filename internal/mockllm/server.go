@@ -1,4 +1,8 @@
-package main
+// Package mockllm is a configurable OpenAI-compatible mock LLM server for router
+// correctness tests and CI. It can be slow, fail, stream slowly, send malformed
+// SSE, omit [DONE], or disconnect mid-stream. Its numbers are never cache or
+// performance results.
+package mockllm
 
 import (
 	"encoding/json"
@@ -52,6 +56,26 @@ func NewServer(cfg Config) *Server {
 		cfg.FailureStatus = http.StatusServiceUnavailable
 	}
 	return &Server{cfg: cfg, rng: rand.New(rand.NewSource(cfg.Seed))}
+}
+
+// Stats is a point-in-time snapshot of the server's request counters.
+type Stats struct {
+	Total    int64 // chat requests received
+	Inflight int64 // chat requests currently being served
+	Canceled int64 // requests whose client went away mid-request
+	Failed   int64 // requests failed by injection
+	Aborted  int64 // streams aborted by disconnect injection
+}
+
+// Stats returns the current counters. Safe for concurrent use.
+func (s *Server) Stats() Stats {
+	return Stats{
+		Total:    s.total.Load(),
+		Inflight: s.inflight.Load(),
+		Canceled: s.canceled.Load(),
+		Failed:   s.failed.Load(),
+		Aborted:  s.aborted.Load(),
+	}
 }
 
 func (s *Server) Handler() http.Handler {
