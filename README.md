@@ -10,10 +10,11 @@ cache-aware routing actually helps real model serving (vLLM on two GB10 GPU node
 
 ```
 cmd/router/          gateway binary (skeleton)
-cmd/mockbackend/     configurable mock LLM backend (working)
+cmd/mockbackend/     configurable mock LLM backend (working; logic in internal/mockllm)
 cmd/loadgen/         workload generator (stub; schema is owner-defined)
 internal/            proxy, routing, admission, resilience, ratelimit (owner-written),
                      api, backends, metrics, telemetry
+test/e2e/            end-to-end harness: real router process + in-process mocks
 deploy/compose/      local stack: router, 2 mocks, Redis, Prometheus
 deploy/cluster/      Scholar-Spark scripts: image pull, vLLM smoke test, network check
 deploy/k8s/          minimal kind demo (Phase 5)

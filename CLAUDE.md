@@ -58,6 +58,7 @@ review, suggest diffs in chat, and write tests against these packages.
 cmd/router/            router binary
 cmd/mockbackend/       mock LLM backend (latency, failures, slow tokens, malformed SSE, disconnects)
 cmd/loadgen/           seeded, replayable workload/trace generator
+internal/mockllm/      mock backend logic (used by cmd/mockbackend and test/e2e)
 internal/api/          request parsing, supported-subset validation, auth (hashed keys)
 internal/proxy/        (protected)
 internal/routing/      (protected)
@@ -67,6 +68,7 @@ internal/ratelimit/    (protected)
 internal/backends/     backend clients, readiness/liveness, membership
 internal/metrics/      Prometheus metrics; definitions.go is protected
 internal/telemetry/    OpenTelemetry tracing
+test/e2e/              end-to-end harness (router process + in-process mocks)
 deploy/compose/        Docker Compose for local dev (mock backends)
 deploy/k8s/            minimal fixed-replica kind demo
 deploy/cluster/        Slurm + Apptainer job scripts for Scholar-Spark
