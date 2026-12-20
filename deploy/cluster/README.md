@@ -7,6 +7,7 @@ Phase 0 checks on Purdue's Scholar-Spark nodes (aarch64, one GB10 GPU, 128 GB un
 | 1. Pull the image (on a Spark node) | `bash deploy/cluster/pull_image.sh` | `.sif` exists; details saved in `bench/results/` |
 | 2. vLLM + prefix cache | `sbatch deploy/cluster/vllm_smoke.sbatch` | Output ends in `PASS` |
 | 3. Node-to-node networking | `sbatch deploy/cluster/net_check.sbatch` | `http=200` from node B to node A |
+| 4. Go/no-go: two workers | `sbatch deploy/cluster/two_worker_check.sbatch` | Output ends in `PASS`: each worker gets hits, the other stays flat |
 
 Notes:
 
